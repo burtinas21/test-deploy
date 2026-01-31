@@ -1,0 +1,141 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Define theme variables */
+:root {
+  --bg-body: oklch(96% 0.005 80);          /* very light warm gray */
+  --bg-card: oklch(99% 0.01 90);           /* almost white, subtle warmth */
+  --text-primary: oklch(20% 0.08 260);     /* deep blue-gray */
+  --text-secondary: oklch(50% 0.06 240);   /* muted gray */
+  --accent: oklch(70% 0.18 200);           /* fresh teal */
+  --accent-hover: oklch(60% 0.18 200);
+  --border-avatar: #97e59c;                /* your nice green kept */
+  --shadow: 0 10px 30px oklab(0% 0 0 / 0.1);
+  --transition: all 0.3s ease;
+}
+
+[data-theme="dark"] {
+  --bg-body: oklch(15% 0.02 240);
+  --bg-card: oklch(20% 0.03 260);
+  --text-primary: oklch(95% 0.02 260);
+  --text-secondary: oklch(70% 0.04 240);
+  --accent: oklch(75% 0.15 200);
+  --accent-hover: oklch(65% 0.15 200);
+  --shadow: 0 10px 30px oklab(0% 0 0 / 0.35);
+}
+
+/* Body & centering */
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg-body);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  transition: var(--transition);
+}
+
+/* Card */
+.card {
+  background: var(--bg-card);
+  width: 90%;
+  max-width: 380px;
+  padding: 2.5rem 1.8rem;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Avatar */
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid var(--border-avatar);
+  margin-bottom: 1.5rem;
+}
+
+/* Heading */
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+/* Title */
+.title {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.2rem;
+}
+
+/* Bio */
+.bio {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+/* Social icons */
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  margin: 1.5rem 0;
+}
+
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--accent);
+  color: white;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.social-icon:hover {
+  background: var(--accent-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px oklab(0 0 0 / 0.25);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+
+.theme-toggle:hover {
+  transform: scale(1.15);
+  color: var(--accent);
+}
